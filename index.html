@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Padaria Nina &amp; Valter — Pães, Bolos, Doces &amp; Encomendas Artesanais</title>
+  <meta name="description" content="Pães artesanais, bolos recheados, doces e brigadeiros gourmet feitos com amor. Veja o cardápio da Padaria Nina &amp; Valter, faça sua encomenda pelo WhatsApp e pague com Pix." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Padaria Nina &amp; Valter — Pães, Bolos &amp; Doces Artesanais" />
+  <meta property="og:description" content="Feitos com amor para adoçar o seu dia. Confira nosso cardápio e faça sua encomenda em segundos pelo WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/scenes/scene-02.jpg" />
+
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- LocalBusiness JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Padaria Nina & Valter",
+    "description": "Pães artesanais, bolos caseiros, doces e brigadeiros gourmet sob encomenda feitos com amor.",
+    "servesCuisine": "Padaria e Confeitaria Artesanal",
+    "priceRange": "$$"
+  }
+  </script>
+</head>
+<body>
+  <!-- Skip link -->
+  <a href="#cardapio" class="skip-link">Ir para o cardápio</a>
+
+  <!-- Floating Glassmorphic Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#cinema-stage" class="brand" aria-label="Padaria Nina & Valter — Início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 23.5C14 23.5 5.5 18 5.5 11.4C5.5 8.5 7.7 6.5 10.3 6.5C12 6.5 13.4 7.4 14 8.7C14.6 7.4 16 6.5 17.7 6.5C20.3 6.5 22.5 8.5 22.5 11.4C22.5 18 14 23.5 14 23.5Z" fill="currentColor" opacity="0.18"/>
+            <path d="M14 23.5C14 23.5 5.5 18 5.5 11.4C5.5 8.5 7.7 6.5 10.3 6.5C12 6.5 13.4 7.4 14 8.7C14.6 7.4 16 6.5 17.7 6.5C20.3 6.5 22.5 8.5 22.5 11.4C22.5 18 14 23.5 14 23.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-kicker">Padaria</span>
+          <span class="brand-name">Nina <em>&amp;</em> Valter</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#diferenciais">Nossa Arte</a>
+        <a href="#pix">Pagar com Pix</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="nav-order-btn">
+          <span>Encomendar</span>
+          <span class="bag-badge" id="nav-bag-badge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         4-ACT CINEMATIC SCROLL STAGE
+         ========================================================= -->
+    <section id="cinema-stage" class="cinema-stage" aria-label="Apresentação Padaria Nina e Valter">
+      <div class="cinema-sticky">
+        <canvas id="cinema-canvas" aria-hidden="true"></canvas>
+        <div class="cinema-scrim" aria-hidden="true"></div>
+
+        <!-- Act 01 -->
+        <div class="act is-active" data-act="0">
+          <span class="eyebrow">Padaria Artesanal · Pães, Bolos &amp; Doces</span>
+          <h1 class="act-title">Pães quentinhos, <em>feitos com amor.</em></h1>
+          <p class="act-subtitle">Fornadas artesanais com crosta dourada, miolo macio e o aroma caseiro que transforma qualquer momento.</p>
+          <div class="act-cta-row">
+            <a href="#cardapio" class="btn btn-primary">Explorar Cardápio</a>
+            <button type="button" class="btn btn-glass" data-open-order>Fazer Encomenda</button>
+          </div>
+        </div>
+
+        <!-- Act 02 -->
+        <div class="act" data-act="1">
+          <span class="eyebrow">Confeitaria Afetiva</span>
+          <h2 class="act-title">Bolos e doces que <em>adoçam o dia.</em></h2>
+          <p class="act-subtitle">Recheios generosos, chocolate nobre e morangos frescos selecionados um a um para sua mesa ou festa.</p>
+        </div>
+
+        <!-- Act 03 -->
+        <div class="act" data-act="2">
+          <span class="eyebrow">Do Forno Para Você</span>
+          <h2 class="act-title">Receitas de família, <em>sem pressa.</em></h2>
+          <p class="act-subtitle">Cada detalhe é preparado sob medida para encantar os olhos e aquecer o coração.</p>
+          <div class="act-pills">
+            <span class="glass-pill">Produção 100% Artesanal</span>
+            <span class="glass-pill">Encomendas Sob Medida</span>
+            <span class="glass-pill">Retirada ou Entrega</span>
+          </div>
+        </div>
+
+        <!-- Act 04 -->
+        <div class="act" data-act="3">
+          <span class="eyebrow">Encomenda Simples &amp; Rápida</span>
+          <h2 class="act-title">Escolha suas delícias e <em>encomende agora.</em></h2>
+          <p class="act-subtitle">Monte seu pedido no cardápio, escolha retirada ou entrega e envie tudo pronto pelo WhatsApp.</p>
+          <div class="act-cta-row">
+            <a href="#cardapio" class="btn btn-primary">Ver Cardápio Completo</a>
+            <a href="#pix" class="btn btn-glass">Pagar com Pix</a>
+          </div>
+        </div>
+
+        <!-- Right-side vertical progress rail -->
+        <aside class="progress-rail" aria-label="Progresso dos atos">
+          <button type="button" class="rail-step is-active" data-target-act="0" aria-label="Ir para Ato 01">
+            <span class="rail-num">01</span>
+            <span class="rail-dot"></span>
+          </button>
+          <button type="button" class="rail-step" data-target-act="1" aria-label="Ir para Ato 02">
+            <span class="rail-num">02</span>
+            <span class="rail-dot"></span>
+          </button>
+          <button type="button" class="rail-step" data-target-act="2" aria-label="Ir para Ato 03">
+            <span class="rail-num">03</span>
+            <span class="rail-dot"></span>
+          </button>
+          <button type="button" class="rail-step" data-target-act="3" aria-label="Ir para Ato 04">
+            <span class="rail-num">04</span>
+            <span class="rail-dot"></span>
+          </button>
+        </aside>
+
+        <!-- Scroll Cue -->
+        <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+          <span>Role para sentir o aroma</span>
+          <div class="scroll-cue-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Editorial Marquee -->
+    <div class="editorial-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Pães Artesanais</span><em>✦</em>
+        <span>Bolos Recheados</span><em>✦</em>
+        <span>Brigadeiros Gourmet</span><em>✦</em>
+        <span>Feitos com Amor</span><em>✦</em>
+        <span>Encomendas pelo WhatsApp</span><em>✦</em>
+        <span>Pagamento via Pix</span><em>✦</em>
+        <span>Pães Artesanais</span><em>✦</em>
+        <span>Bolos Recheados</span><em>✦</em>
+        <span>Brigadeiros Gourmet</span><em>✦</em>
+        <span>Feitos com Amor</span><em>✦</em>
+        <span>Encomendas pelo WhatsApp</span><em>✦</em>
+        <span>Pagamento via Pix</span><em>✦</em>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         CARDÁPIO INTERATIVO (PÃES, BOLOS, DOCES & KITS)
+         ========================================================= -->
+    <section id="cardapio" class="section menu-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Nosso Cardápio</span>
+          <h2 class="section-title">Delícias que <em>enchem os olhos</em></h2>
+          <p class="section-lead">Escolha seus pães, bolos ou doces favoritos e clique em <strong>Encomendar</strong>. Você pode combinar vários itens em um só pedido e enviar direto para o nosso WhatsApp.</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="menu-filters" role="tablist" aria-label="Categorias do cardápio">
+          <button type="button" class="filter-pill is-active" data-category="todos" role="tab" aria-selected="true">Todos</button>
+          <button type="button" class="filter-pill" data-category="paes" role="tab" aria-selected="false">Pães Artesanais</button>
+          <button type="button" class="filter-pill" data-category="bolos" role="tab" aria-selected="false">Bolos</button>
+          <button type="button" class="filter-pill" data-category="doces" role="tab" aria-selected="false">Doces &amp; Brigadeiros</button>
+          <button type="button" class="filter-pill" data-category="kits" role="tab" aria-selected="false">Kits &amp; Cestas</button>
+        </div>
+
+        <!-- Menu Cards Grid (rendered dynamically from app.js) -->
+        <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+
+        <!-- Custom Order Banner -->
+        <div class="custom-order-strip">
+          <div class="custom-order-copy">
+            <h3>Quer um bolo personalizado ou kit especial para evento?</h3>
+            <p>Montamos encomendas sob medida para aniversários, cafés corporativos e datas especiais.</p>
+          </div>
+          <div class="custom-order-actions">
+            <button type="button" class="btn btn-primary" data-open-order>Montar Encomenda</button>
+            <a href="#" class="btn btn-outline js-wa-direct" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DIFERENCIAIS & COMO FUNCIONA A ENCOMENDA
+         ========================================================= -->
+    <section id="diferenciais" class="section craft-section">
+      <div class="container">
+        <div class="craft-grid">
+          <div class="craft-narrative">
+            <span class="section-kicker">Feito com Amor</span>
+            <h2 class="section-title">A experiência da <em>Padaria Nina &amp; Valter</em></h2>
+            <p class="section-lead">Cada receita nasce com ingredientes selecionados, tempo de fermentação respeitado e o cuidado de quem ama ver um sorriso na primeira mordida.</p>
+
+            <div class="metrics-row">
+              <div class="metric-card">
+                <span class="metric-value">100%</span>
+                <span class="metric-label">Produção artesanal e fresca</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value">3 cliques</span>
+                <span class="metric-label">Para encomendar no WhatsApp</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value">5.0 ★</span>
+                <span class="metric-label">Carinho em cada entrega</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="how-card">
+            <h3 class="how-title">Como fazer sua encomenda</h3>
+            <ol class="steps-list">
+              <li>
+                <span class="step-num">01</span>
+                <div>
+                  <strong>Escolha no cardápio</strong>
+                  <p>Clique em <em>Encomendar</em> no pão, bolo ou doce que deu água na boca.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">02</span>
+                <div>
+                  <strong>Responda o modal rápido</strong>
+                  <p>Informe quantidade, se vai retirar ou receber em casa (com endereço) e a forma de pagamento.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">03</span>
+                <div>
+                  <strong>Confirme no WhatsApp</strong>
+                  <p>Seu pedido vai formatadinho para o nosso WhatsApp. Se pagar no Pix, basta enviar o comprovante!</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGAMENTO VIA PIX ESTÁTICO
+         ========================================================= -->
+    <section id="pix" class="section pix-section">
+      <div class="container">
+        <div class="pix-card">
+          <div class="pix-info">
+            <span class="pix-badge">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M12 2L17.5 7.5L12 13L6.5 7.5L12 2Z" fill="currentColor"/>
+                <path d="M12 11L17.5 16.5L12 22L6.5 16.5L12 11Z" fill="currentColor" opacity="0.6"/>
+              </svg>
+              Pagamento Instantâneo
+            </span>
+            <h2 class="section-title">Pague com <em>Pix</em> sem complicação</h2>
+            <p class="section-lead">Aponte a câmera do celular para o QR Code estático ao lado ou copie nossa chave Pix. Após o pagamento, envie o comprovante pelo WhatsApp para agilizarmos sua encomenda.</p>
+
+            <div class="pix-key-box">
+              <div class="pix-key-meta">
+                <span class="pix-key-label">Chave Pix (<span class="js-pix-holder">Padaria Nina &amp; Valter</span>)</span>
+                <code class="pix-key-value js-pix-key">pix@padarianinaevalter.com.br</code>
+              </div>
+              <button type="button" class="btn btn-pix js-copy-pix">Copiar Chave</button>
+            </div>
+
+            <div class="pix-actions">
+              <a href="#" class="btn btn-outline js-wa-receipt" target="_blank" rel="noopener noreferrer">Enviar comprovante no WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="pix-qr-panel">
+            <div class="pix-qr-frame">
+              <img src="./assets/pix-qrcode.png" alt="QR Code Pix estático da Padaria Nina e Valter" class="pix-qr-img" width="240" height="240" loading="lazy" />
+            </div>
+            <p class="pix-qr-caption">Aponte a câmera do app do seu banco</p>
+            <span class="pix-qr-sub">Após o pagamento, envie o comprovante pelo WhatsApp.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROVA SOCIAL (DEPOIMENTOS)
+         ========================================================= -->
+    <section class="section reviews-section" aria-label="Avaliações de clientes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Quem Prova, Recomenda</span>
+          <h2 class="section-title">Carinho que <em>volta em elogios</em></h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p class="review-text">“Encomendei o bolo de brigadeiro com morangos e o cento de docinhos para o aniversário da minha mãe. Chegou lindo, fresquinho e todo mundo perguntou de onde era!”</p>
+            <footer class="review-author">
+              <span class="review-avatar" aria-hidden="true">CM</span>
+              <div>
+                <strong>Camila Mendes</strong>
+                <span>Avaliação verificada · Encomenda de festa</span>
+              </div>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p class="review-text">“O pão caseiro e a rosca de coco têm gosto de casa de vó. Adorei poder escolher tudo pelo cardápio no celular e já mandar certinho no WhatsApp.”</p>
+            <footer class="review-author">
+              <span class="review-avatar" aria-hidden="true">RS</span>
+              <div>
+                <strong>Rafael Souza</strong>
+                <span>Avaliação verificada · Cliente recorrente</span>
+              </div>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p class="review-text">“A cesta de café da manhã superou todas as expectativas. Apresentação impecável, pães macios e pagamento no Pix super prático.”</p>
+            <footer class="review-author">
+              <span class="review-avatar" aria-hidden="true">JA</span>
+              <div>
+                <strong>Juliana Almeida</strong>
+                <span>Avaliação verificada · Cesta de presente</span>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FAQ (DÚVIDAS FREQUENTES)
+         ========================================================= -->
+    <section id="duvidas" class="section faq-section">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <span class="section-kicker">Dúvidas Frequentes</span>
+          <h2 class="section-title">Tudo para sua encomenda <em>sair perfeita</em></h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Com quanta antecedência devo fazer minha encomenda?</summary>
+            <p>Para pães artesanais e bolos caseiros do dia, conseguimos atender pedidos com 4 horas de antecedência (conforme disponibilidade da fornada). Para bolos festivos, cestas e centos de doces, recomendamos encomendar com 24h a 48h de antecedência.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Vocês fazem entrega ou posso retirar no local?</summary>
+            <p>Oferecemos as duas opções! No modal de encomenda você escolhe se prefere retirar na Padaria Nina &amp; Valter ou receber no seu endereço. Confirmamos o valor da taxa de entrega (quando aplicável) direto no WhatsApp.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Quais formas de pagamento vocês aceitam?</summary>
+            <p>Aceitamos Pix (com QR Code estático e chave aqui no site), cartão de crédito/débito na retirada ou entrega, e dinheiro (basta avisar se precisa de troco).</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Posso encomendar mais de um item no mesmo pedido?</summary>
+            <p>Sim! Ao clicar em <strong>Encomendar</strong> em qualquer item do cardápio, o modal permite ajustar a quantidade e adicionar quantos outros pães, bolos ou doces você quiser no mesmo pedido.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FINAL CTA BANNER
+         ========================================================= -->
+    <section class="section final-cta-section">
+      <div class="container">
+        <div class="final-cta-card">
+          <span class="section-kicker">Obrigada por escolher a Padaria Nina &amp; Valter</span>
+          <h2 class="final-cta-title">Cada pedido feito por você deixa o nosso dia <em>mais doce!</em></h2>
+          <div class="final-cta-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-open-order>Fazer Minha Encomenda</button>
+            <a href="#" class="btn btn-glass-dark btn-lg js-wa-direct" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Padaria Nina <em>&amp;</em> Valter</div>
+        <p class="footer-tagline">Pães, bolos, doces e delícias artesanais feitos com amor para adoçar o seu dia.</p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Retirada &amp; Horários</h3>
+        <p class="footer-text js-shop-address">Retirada combinada pelo WhatsApp — Centro</p>
+        <p class="footer-text js-shop-hours">Terça a Sábado: 08h às 19h · Domingo: 08h às 13h</p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Atendimento Rápido</h3>
+        <ul class="footer-links">
+          <li><a href="#cardapio">Cardápio Completo</a></li>
+          <li><a href="#pix">Pagar com Pix</a></li>
+          <li><a href="#" class="js-wa-direct" target="_blank" rel="noopener noreferrer">WhatsApp Direto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="current-year">2026</span> Padaria Nina &amp; Valter. Todos os direitos reservados.</span>
+      <span>Feito com carinho artesanal.</span>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="#" class="floating-wa js-wa-direct" id="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Padaria Nina e Valter no WhatsApp">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.15C10.56 20.15 9.11 19.75 7.84 19L7.54 18.82L4.42 19.64L5.25 16.6L5.05 16.29C4.23 14.98 3.79 13.47 3.79 11.91C3.79 7.37 7.49 3.67 12.04 3.67C14.24 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.05 20.15ZM16.56 13.99C16.31 13.87 15.1 13.27 14.87 13.19C14.64 13.11 14.48 13.07 14.31 13.31C14.15 13.56 13.67 14.12 13.52 14.29C13.38 14.45 13.23 14.47 12.98 14.35C12.74 14.23 11.94 13.97 11 13.13C10.27 12.48 9.77 11.67 9.63 11.42C9.49 11.18 9.61 11.04 9.74 10.92C9.85 10.81 9.99 10.63 10.11 10.49C10.24 10.35 10.28 10.24 10.36 10.08C10.44 9.91 10.4 9.77 10.34 9.65C10.28 9.52 9.78 8.31 9.58 7.82C9.38 7.34 9.17 7.4 9.02 7.4C8.88 7.39 8.71 7.39 8.55 7.39C8.38 7.39 8.12 7.45 7.89 7.7C7.66 7.95 7.02 8.55 7.02 9.76C7.02 10.98 7.91 12.15 8.03 12.32C8.15 12.48 9.78 14.99 12.27 16.06C12.86 16.32 13.32 16.47 13.68 16.58C14.28 16.77 14.82 16.74 15.25 16.68C15.73 16.61 16.72 16.08 16.93 15.5C17.13 14.92 17.13 14.43 17.07 14.32C17.01 14.22 16.81 14.11 16.56 13.99Z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- =========================================================
+       MODAL GUIADO DE ENCOMENDA
+       ========================================================= -->
+  <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" hidden>
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Encomenda Rápida · Nina &amp; Valter</span>
+          <h2 id="order-modal-title" class="modal-title">Monte sua encomenda</h2>
+        </div>
+        <button type="button" class="modal-close" id="order-modal-close" aria-label="Fechar janela de encomenda">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="order-form" class="modal-body" novalidate>
+        <!-- Bloco 1: O que deseja encomendar + Quantidade -->
+        <fieldset class="form-block">
+          <legend class="block-title">
+            <span class="block-num">1</span>
+            O que você deseja encomendar?
+          </legend>
+
+          <div id="order-items-list" class="order-items-list"></div>
+
+          <div class="add-item-row">
+            <label for="add-item-select" class="sr-only">Adicionar outro item do cardápio</label>
+            <select id="add-item-select" class="form-control">
+              <option value="">+ Adicionar outro item do cardápio...</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="add-item-btn">Adicionar</button>
+          </div>
+
+          <div class="form-field">
+            <label for="order-notes">Observações ou pedido personalizado <span class="optional">(opcional)</span></label>
+            <textarea id="order-notes" class="form-control" rows="2" placeholder="Ex.: Bolo com escrita 'Parabéns Maria', brigadeiros meio amargo e beijinho..."></textarea>
+          </div>
+        </fieldset>
+
+        <!-- Bloco 2: Seus dados + Retirada ou Entrega -->
+        <fieldset class="form-block">
+          <legend class="block-title">
+            <span class="block-num">2</span>
+            Retirada ou Entrega
+          </legend>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="customer-name">Seu nome *</label>
+              <input type="text" id="customer-name" class="form-control" placeholder="Como podemos te chamar?" required />
+            </div>
+            <div class="form-field">
+              <label for="order-datetime">Data e horário desejado</label>
+              <input type="text" id="order-datetime" class="form-control" placeholder="Ex.: Sábado às 15h" />
+            </div>
+          </div>
+
+          <div class="delivery-toggle" role="radiogroup" aria-label="Modo de recebimento">
+            <label class="choice-card">
+              <input type="radio" name="deliveryMode" value="retirada" checked />
+              <span class="choice-content">
+                <strong>Retirar no local</strong>
+                <small>Sem taxa de entrega</small>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="deliveryMode" value="entrega" />
+              <span class="choice-content">
+                <strong>Quero entrega</strong>
+                <small>Receba no seu endereço</small>
+              </span>
+            </label>
+          </div>
+
+          <!-- Pickup Info Box -->
+          <div id="pickup-info-box" class="info-callout">
+            <strong>Local de retirada:</strong> <span class="js-shop-address">Retirada combinada pelo WhatsApp — Centro</span>
+          </div>
+
+          <!-- Delivery Address Fields (shown only when Entrega is selected) -->
+          <div id="delivery-address-fields" class="address-fields" hidden>
+            <div class="form-row-address">
+              <div class="form-field">
+                <label for="addr-street">Rua / Avenida *</label>
+                <input type="text" id="addr-street" class="form-control" placeholder="Nome da rua" />
+              </div>
+              <div class="form-field">
+                <label for="addr-number">Número *</label>
+                <input type="text" id="addr-number" class="form-control" placeholder="123" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="addr-neighborhood">Bairro *</label>
+                <input type="text" id="addr-neighborhood" class="form-control" placeholder="Seu bairro" />
+              </div>
+              <div class="form-field">
+                <label for="addr-complement">Complemento / Referência</label>
+                <input type="text" id="addr-complement" class="form-control" placeholder="Apto, bloco, portão..." />
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Bloco 3: Forma de Pagamento -->
+        <fieldset class="form-block">
+          <legend class="block-title">
+            <span class="block-num">3</span>
+            Forma de Pagamento
+          </legend>
+
+          <div class="payment-options" role="radiogroup" aria-label="Forma de pagamento">
+            <label class="choice-pill">
+              <input type="radio" name="paymentMethod" value="Pix" checked />
+              <span>Pix <em>(QR Code)</em></span>
+            </label>
+            <label class="choice-pill">
+              <input type="radio" name="paymentMethod" value="Cartão (Crédito/Débito)" />
+              <span>Cartão</span>
+            </label>
+            <label class="choice-pill">
+              <input type="radio" name="paymentMethod" value="Dinheiro" />
+              <span>Dinheiro</span>
+            </label>
+          </div>
+
+          <!-- Pix Inline Helper inside Modal -->
+          <div id="modal-pix-box" class="modal-pix-box">
+            <img src="./assets/pix-qrcode.png" alt="QR Code Pix Padaria Nina e Valter" width="92" height="92" />
+            <div class="modal-pix-details">
+              <strong>Pague agora ou após confirmar o pedido:</strong>
+              <p>Chave Pix: <code class="js-pix-key">pix@padarianinaevalter.com.br</code></p>
+              <button type="button" class="btn btn-pix btn-xs js-copy-pix">Copiar chave Pix</button>
+              <small>Após o pagamento, envie o comprovante pelo WhatsApp.</small>
+            </div>
+          </div>
+
+          <!-- Cash Change Field -->
+          <div id="modal-cash-box" class="form-field" hidden>
+            <label for="cash-change">Precisa de troco para quanto? <span class="optional">(opcional)</span></label>
+            <input type="text" id="cash-change" class="form-control" placeholder="Ex.: Troco para R$ 100,00" />
+          </div>
+        </fieldset>
+
+        <!-- Validation Error Banner -->
+        <div id="order-error" class="form-error" role="alert" hidden></div>
+
+        <!-- Sticky Modal Footer -->
+        <div class="modal-footer">
+          <div class="order-total-wrap">
+            <span class="order-total-label">Total estimado</span>
+            <strong class="order-total-value" id="order-total-value">R$ 0,00</strong>
+          </div>
+          <button type="submit" class="btn btn-wa btn-lg" id="submit-order-btn">
+            Enviar encomenda no WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Libraries (GSAP + ScrollTrigger + Lenis) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
