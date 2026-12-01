@@ -440,13 +440,13 @@ async function initRecipeStage() {
     // 1. POP-OUT FARINHA (Seção Farinha)
     if (sectionFarinha && popSecFarinha) {
       const flourCard = sectionFarinha.querySelector('.feature-pop-card') || sectionFarinha;
-      // No mobile, a farinha fica na base do card: mede o próprio elemento para começar só quando ela entra na tela
+      // No mobile, a farinha fica na base do card: só começa a animar quando já está bem visível na tela (72% da viewport)
       const triggerEl = isMobile ? popSecFarinha : flourCard;
       const p = isMobile
-        ? calculateElementProgress(triggerEl, 0.98, 0.32, -0.30)
+        ? calculateElementProgress(triggerEl, 0.72, 0.18, -0.30)
         : calculateElementProgress(triggerEl, 0.88, 0.24, -0.30);
       if (p >= 0) {
-        let vis = p < 0.15 ? p / 0.15 : 1.0;
+        let vis = isMobile ? 1.0 : (p < 0.15 ? p / 0.15 : 1.0);
         const frameProgress = clamp01(p);
 
         if (isMobile) {
@@ -465,7 +465,11 @@ async function initRecipeStage() {
         popSecFarinha.style.opacity = vis.toFixed(3);
         syncPopFrame(popSecFarinha, popFarinhaUrls, popFrames.farinha, frameProgress);
       } else {
-        popSecFarinha.style.opacity = '0';
+        // No mobile, mantém o frame 0 (saco fechado) visível entrando na tela antes de começar a derramar
+        popSecFarinha.style.opacity = isMobile ? '1' : '0';
+        if (isMobile) {
+          popSecFarinha.style.transform = 'translate3d(0, -7px, 0) scale(0.94) rotate(3deg)';
+        }
         syncPopFrame(popSecFarinha, popFarinhaUrls, popFrames.farinha, 0);
       }
     }
