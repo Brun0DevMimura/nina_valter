@@ -195,7 +195,8 @@ async function initRecipeStage() {
   } catch { /* fallback */ }
 
   const isMobile = window.innerWidth <= 768;
-  const frameUrls = (isMobile ? manifest.mobile : manifest.desktop) || [];
+  // Usa os frames em alta resolução (1280x720) também no mobile para evitar pixelação no drawCover vertical
+  const frameUrls = (manifest.desktop && manifest.desktop.length ? manifest.desktop : manifest.mobile) || [];
   const totalFrames = frameUrls.length;
   const frames = new Array(totalFrames).fill(null);
 
@@ -248,6 +249,8 @@ async function initRecipeStage() {
     canvasH = Math.max(1, Math.floor(rect.height * dpr));
     canvas.width = canvasW;
     canvas.height = canvasH;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     lastPaintedIdx = -1;
 
     if (flourCanvas) {
