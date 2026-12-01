@@ -1,10 +1,7 @@
-/* ==========================================================================
-   Padaria Nina & Valter — "Da Farinha ao Pão" 3-Layer Depth Engine
-   Layer 1: Scroll-scrubbed WebP frame sequence (clip-01 -> clip-05)
-   Layer 2: Giant kinetic editorial typography behind pop-outs
-   Layer 3: Transparent 3D foreground pop-outs crossing OVER typography
-   Layer 4: Sunlit floating flour dust particles
-   ========================================================================== */
+/**
+ * Padaria Nina & Valter — "Da Farinha ao Pão"
+ * 3-Layer Depth Engine + Frame Sequences Scrubbing (Hero + Pops)
+ */
 
 const SHOP_CONFIG = {
   brandName: 'Padaria Nina & Valter',
@@ -136,9 +133,6 @@ function smoothstep(edge0, edge1, x) {
   return t * t * (3 - 2 * t);
 }
 
-/* ==========================================================================
-   1. 3-LAYER DEPTH SANDWICH + VIDEO FRAME SCRUBBING ENGINE
-   ========================================================================== */
 function drawCover(ctx, img, w, h, scale = 1) {
   if (!img || !img.complete || img.naturalWidth === 0) return;
   const imgRatio = img.naturalWidth / img.naturalHeight;
@@ -163,6 +157,9 @@ function loadImage(src) {
   });
 }
 
+/* ==========================================================================
+   RECIPE STAGE (3-LAYER DEPTH ENGINE WITH FRAME SCRUBBING)
+   ========================================================================== */
 async function initRecipeStage() {
   const stage = document.getElementById('recipe-stage');
   const canvas = document.getElementById('recipe-canvas');
@@ -179,10 +176,6 @@ async function initRecipeStage() {
   const navbar = document.getElementById('navbar');
   const floatingWa = document.getElementById('floating-wa');
 
-  const popFarinha = document.getElementById('pop-farinha');
-  const popOvoLeite = document.getElementById('pop-ovo-leite');
-  const popPao = document.getElementById('pop-pao');
-
   // Load media-manifest.json
   let manifest = { mode: 'frames', desktop: [], mobile: [], poster: './assets/poster.webp' };
   try {
@@ -190,10 +183,44 @@ async function initRecipeStage() {
     if (res.ok) manifest = await res.json();
   } catch { /* fallback */ }
 
+  // Load popout-manifest.json
+  let popManifest = {
+    popFarinhaDesktop: [], popFarinhaMobile: [],
+    popOvoLeiteDesktop: [], popOvoLeiteMobile: [],
+    popPaoDesktop: [], popPaoMobile: []
+  };
+  try {
+    const res = await fetch('./assets/popout-manifest.json');
+    if (res.ok) popManifest = await res.json();
+  } catch { /* fallback */ }
+
   const isMobile = window.innerWidth <= 768;
   const frameUrls = (isMobile ? manifest.mobile : manifest.desktop) || [];
   const totalFrames = frameUrls.length;
   const frames = new Array(totalFrames).fill(null);
+
+  // Pop-out frame arrays
+  const popFarinhaUrls = (isMobile ? popManifest.popFarinhaMobile : popManifest.popFarinhaDesktop) || [];
+  const popOvoUrls = (isMobile ? popManifest.popOvoLeiteMobile : popManifest.popOvoLeiteDesktop) || [];
+  const popPaoUrls = (isMobile ? popManifest.popPaoMobile : popManifest.popPaoDesktop) || [];
+
+  const popFrames = {
+    farinha: new Array(popFarinhaUrls.length).fill(null),
+    ovoLeite: new Array(popOvoUrls.length).fill(null),
+    pao: new Array(popPaoUrls.length).fill(null)
+  };
+
+  // Preload pop frames progressively
+  const preloadPops = (urls, arr) => {
+    if (!urls.length) return;
+    loadImage(urls[0]).then(img => { arr[0] = img; });
+    urls.forEach((u, i) => {
+      loadImage(u).then(img => { arr[i] = img; });
+    });
+  };
+  preloadPops(popFarinhaUrls, popFrames.farinha);
+  preloadPops(popOvoUrls, popFrames.ovoLeite);
+  preloadPops(popPaoUrls, popFrames.pao);
 
   let canvasW = 1;
   let canvasH = 1;
@@ -204,7 +231,7 @@ async function initRecipeStage() {
   let activeChapter = 0;
   let lastPaintedIdx = -1;
 
-  // Sunlit flour dust particles (Layer 4 - floats in front of text & video!)
+  // Flour dust particles (Layer 4)
   const particles = Array.from({ length: 48 }, () => ({
     x: Math.random(),
     y: Math.random(),
@@ -233,14 +260,13 @@ async function initRecipeStage() {
   resize();
   window.addEventListener('resize', resize);
 
-  // Instant first frame paint
+  // First frame paint
   if (totalFrames > 0) {
     frames[0] = await loadImage(frameUrls[0]);
     if (frames[0]) {
       drawCover(ctx, frames[0], canvasW, canvasH, 1.01);
       lastPaintedIdx = 0;
     }
-    // Progressive batch preload: first 24 frames immediately, then batches of 12
     const preloadRange = async (start, end) => {
       const jobs = [];
       for (let i = start; i < Math.min(end, totalFrames); i++) {
@@ -266,53 +292,22 @@ async function initRecipeStage() {
     return frames[0];
   }
 
-  // Update 3D Foreground Pop-Outs crossing OVER Giant Typography
-  function updatePopOuts(p) {
-    // 1. Flour Sack Pop-Out (crosses OVER "FARINHA" during 0.13 -> 0.37)
-    if (popFarinha) {
-      const enter = smoothstep(0.13, 0.21, p);
-      const exit = 1 - smoothstep(0.31, 0.38, p);
-      const vis = enter * exit;
-      const local = clamp01((p - 0.13) / 0.25);
-      const tx = (1 - local) * 18 - local * 10; // glides right -> left over text
-      const ty = (local - 0.4) * 18;
-      const scale = 0.78 + local * 0.42; // grows toward viewer!
-      const rot = 10 - local * 22;
-      popFarinha.style.opacity = vis.toFixed(3);
-      popFarinha.style.transform = `translate3d(${tx}vw, ${ty}vh, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
-    }
-
-    // 2. Cracked Egg + Milk Splash Pop-Out (crosses OVER "OVOS / LEITE" during 0.39 -> 0.69)
-    if (popOvoLeite) {
-      const enter = smoothstep(0.39, 0.47, p);
-      const exit = 1 - smoothstep(0.62, 0.70, p);
-      const vis = enter * exit;
-      const local = clamp01((p - 0.39) / 0.31);
-      const tx = -50 + (local - 0.5) * 18;
-      const ty = -50 + (0.5 - local) * 18;
-      const scale = 0.74 + local * 0.44;
-      const rot = -8 + local * 14;
-      popOvoLeite.style.opacity = vis.toFixed(3);
-      popOvoLeite.style.transform = `translate3d(${tx}%, ${ty}%, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
-    }
-
-    // 3. Hero Golden Sourdough Loaf Pop-Out (breaks out OVER "DO FORNO" during 0.82 -> 1.00)
-    if (popPao) {
-      const enter = smoothstep(0.82, 0.91, p);
-      const local = clamp01((p - 0.82) / 0.18);
-      const tx = (1 - local) * 14;
-      const ty = -50 + (1 - local) * 16;
-      const scale = 0.68 + local * 0.48; // jumps right out of the screen!
-      const rot = 10 - local * 14;
-      popPao.style.opacity = enter.toFixed(3);
-      popPao.style.transform = `translate3d(${tx}vw, ${ty}%, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+  // Update animated frame for Pop-Out element
+  function syncPopFrame(imgEl, urls, framesArr, localProgress) {
+    if (!imgEl || !urls.length) return;
+    const idx = Math.min(urls.length - 1, Math.max(0, Math.floor(localProgress * urls.length)));
+    if (framesArr[idx] && framesArr[idx].src) {
+      if (imgEl.src !== framesArr[idx].src) {
+        imgEl.src = framesArr[idx].src;
+      }
+    } else if (urls[idx]) {
+      imgEl.src = urls[idx];
     }
   }
 
   function renderFlourParticles(p) {
     if (!fCtx) return;
     fCtx.clearRect(0, 0, fW, fH);
-    // Boost flour dust visibility during flour pour & kneading chapters
     const flourBoost = (p > 0.12 && p < 0.42) || (p > 0.68 && p < 0.90) ? 1.55 : 0.75;
     for (const pt of particles) {
       pt.x += pt.vx;
@@ -359,7 +354,6 @@ async function initRecipeStage() {
       railSteps.forEach((el, i) => el.classList.toggle('is-active', i === activeChapter));
     }
 
-    // Subtle horizontal drift on active giant word (behind the 3D pop-outs!)
     const activeWord = giantWords[activeChapter];
     if (activeWord) {
       const drift = (p * 100 - activeChapter * 18) * -0.45;
@@ -374,7 +368,8 @@ async function initRecipeStage() {
     syncScroll();
 
     const diff = targetProgress - currentProgress;
-    currentProgress = Math.abs(diff) < 0.0004 ? targetProgress : currentProgress + diff * 0.15;
+    const lerp = window.innerWidth <= 768 ? 0.24 : 0.15;
+    currentProgress = Math.abs(diff) < 0.0004 ? targetProgress : currentProgress + diff * lerp;
 
     if (stage.getBoundingClientRect().bottom > -120) {
       if (totalFrames > 0) {
@@ -389,13 +384,147 @@ async function initRecipeStage() {
         }
       }
       updateChapter(currentProgress);
-      updatePopOuts(currentProgress);
       renderFlourParticles(currentProgress);
     }
+
+    // Atualiza os pop-outs distribuídos ao longo de todo o site
+    updateSectionPopOuts();
 
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+
+  /* ==========================================================================
+     DISTRIBUTED SECTION POP-OUTS CONTROLLER
+     Calcula a rolagem no momento exato em que a seção entra no foco do usuário.
+     A animação acontece de forma natural e no timing certo durante a rolagem.
+     ========================================================================== */
+  const sectionFarinha = document.getElementById('secao-farinha');
+  const popSecFarinha = document.getElementById('pop-section-farinha');
+
+  const sectionOvoLeite = document.getElementById('cardapio');
+  const popSecOvoLeite = document.getElementById('pop-section-ovoleite');
+
+  const sectionPao = document.getElementById('pix');
+  const popSecPao = document.getElementById('pop-section-pao');
+
+  // Calcula o progresso no momento em que o elemento atinge a área de leitura
+  function calculateElementProgress(el, enterVhRatio = 0.90, peakVhRatio = 0.40, exitVhRatio = -0.20) {
+    if (!el) return -1;
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const enterY = vh * enterVhRatio;
+    const peakY = vh * peakVhRatio;
+    const exitY = vh * exitVhRatio;
+
+    // Se ainda não atingiu a área visível de entrada
+    if (rect.top > enterY) return -1;
+    // Se já passou completamente da viewport
+    if (rect.bottom < 0) return 2;
+
+    // Fase 1: da entrada (enterY) até a posição de destaque/foco (peakY)
+    if (rect.top >= peakY) {
+      return (enterY - rect.top) / (enterY - peakY); // 0.0 -> 1.0
+    }
+    // Fase 2: do pico (peakY) até a saída (exitY)
+    return 1.0 + (peakY - rect.top) / (peakY - exitY); // 1.0 -> 2.0
+  }
+
+  function updateSectionPopOuts() {
+    const isMobile = window.innerWidth <= 768;
+    const isTablet = window.innerWidth > 768 && window.innerWidth <= 1024;
+
+    // 1. POP-OUT FARINHA (Seção Farinha)
+    if (sectionFarinha && popSecFarinha) {
+      const flourCard = sectionFarinha.querySelector('.feature-pop-card') || sectionFarinha;
+      const p = calculateElementProgress(flourCard, 0.88, 0.24, -0.30);
+      if (p >= 0) {
+        let vis = p < 0.15 ? p / 0.15 : 1.0;
+        const frameProgress = clamp01(p);
+
+        if (isMobile) {
+          const ty = (frameProgress - 0.5) * 14;
+          const scale = 0.94 + Math.sin(frameProgress * Math.PI) * 0.06;
+          const rot = 3 - frameProgress * 5;
+          popSecFarinha.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+        } else {
+          const tx = (1 - frameProgress) * 5 - 2;
+          const ty = (frameProgress - 0.5) * 10;
+          const scale = 0.92 + Math.sin(frameProgress * Math.PI) * 0.14;
+          const rot = 12 - frameProgress * 18;
+          popSecFarinha.style.transform = `translate3d(${tx}vw, ${ty}vh, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+        }
+
+        popSecFarinha.style.opacity = vis.toFixed(3);
+        syncPopFrame(popSecFarinha, popFarinhaUrls, popFrames.farinha, frameProgress);
+      } else {
+        popSecFarinha.style.opacity = '0';
+        syncPopFrame(popSecFarinha, popFarinhaUrls, popFrames.farinha, 0);
+      }
+    }
+
+    // 2. POP-OUT OVO & LEITE (Cabeçalho do Cardápio)
+    if (sectionOvoLeite && popSecOvoLeite) {
+      const triggerEl = isMobile ? sectionOvoLeite : (sectionOvoLeite.querySelector('.section-header') || sectionOvoLeite);
+      const p = calculateElementProgress(triggerEl, 0.92, 0.42, -0.20);
+      if (p >= 0 && p <= 1.8) {
+        let vis = 1;
+        if (p < 0.28) vis = p / 0.28;
+        else if (p > 1.35) vis = Math.max(0, 1 - (p - 1.35) / 0.45);
+
+        const frameProgress = clamp01(p);
+
+        if (isMobile) {
+          const ty = (frameProgress - 0.5) * 12;
+          const scale = 0.92 + frameProgress * 0.08;
+          const rot = -2 + frameProgress * 4;
+          popSecOvoLeite.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+        } else {
+          const tx = (frameProgress - 0.5) * 3;
+          const ty = (frameProgress - 0.5) * 5;
+          const scale = 0.88 + frameProgress * 0.12;
+          const rot = -3 + frameProgress * 6;
+          popSecOvoLeite.style.transform = `translate3d(${tx}vw, ${ty}vh, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+        }
+
+        popSecOvoLeite.style.opacity = vis.toFixed(3);
+        syncPopFrame(popSecOvoLeite, popOvoUrls, popFrames.ovoLeite, frameProgress);
+      } else {
+        popSecOvoLeite.style.opacity = '0';
+      }
+    }
+
+    // 3. POP-OUT PÃO DOURADO (Seção Pix)
+    if (sectionPao && popSecPao) {
+      const pixCard = sectionPao.querySelector('.pix-card') || sectionPao;
+      const p = calculateElementProgress(pixCard, 0.90, 0.42, -0.25);
+      if (p >= 0 && p <= 1.8) {
+        let vis = 1;
+        if (p < 0.25) vis = p / 0.25;
+        else if (p > 1.35) vis = Math.max(0, 1 - (p - 1.35) / 0.45);
+
+        const frameProgress = clamp01(p);
+
+        if (isMobile) {
+          const ty = (frameProgress - 0.5) * 12;
+          const scale = 0.90 + frameProgress * 0.10;
+          const rot = 3 - frameProgress * 6;
+          popSecPao.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+        } else {
+          const tx = (1 - frameProgress) * 4;
+          const ty = (frameProgress - 0.5) * 8;
+          const scale = 0.85 + frameProgress * 0.20;
+          const rot = 6 - frameProgress * 10;
+          popSecPao.style.transform = `translate3d(${tx}vw, ${ty}vh, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+        }
+
+        popSecPao.style.opacity = vis.toFixed(3);
+        syncPopFrame(popSecPao, popPaoUrls, popFrames.pao, frameProgress);
+      } else {
+        popSecPao.style.opacity = '0';
+      }
+    }
+  }
 
   // Clickable 6-step recipe rail
   const chapterTargets = [0.0, 0.24, 0.45, 0.61, 0.77, 0.96];
@@ -424,7 +553,7 @@ async function initRecipeStage() {
 }
 
 /* ==========================================================================
-   2. MENU, PIX & GUIDED ORDER MODAL
+   MENU, PIX & GUIDED ORDER MODAL
    ========================================================================== */
 function hydrateShopConfig() {
   document.querySelectorAll('.js-pix-key').forEach((el) => { el.textContent = SHOP_CONFIG.pixKey; });
