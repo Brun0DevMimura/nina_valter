@@ -703,9 +703,9 @@ button, [role="button"], .filter-pill, .rail-step {
 
 /* 3. Pão Hero Popout — Alinhado à direita do card do Pix em desktop e ultrawide */
 .pop-media-pao {
-  width: clamp(240px, 28vw, 400px);
+  width: clamp(288px, 33.6vw, 480px);
   right: max(16px, calc((100% - 1220px) / 2));
-  top: -58px;
+  top: -68px;
   transform-origin: center center;
   filter: drop-shadow(0 28px 42px rgba(16, 8, 4, 0.30));
   image-rendering: -webkit-optimize-contrast;
@@ -730,9 +730,9 @@ button, [role="button"], .filter-pill, .rail-step {
     top: 32px;
   }
   .pop-media-pao {
-    width: clamp(220px, 30vw, 310px);
+    width: clamp(264px, 36vw, 372px);
     right: 12px;
-    top: -44px;
+    top: -52px;
   }
 }
 
@@ -793,9 +793,9 @@ button, [role="button"], .filter-pill, .rail-step {
     padding-top: clamp(88px, 20vw, 116px);
   }
   .pop-media-pao {
-    width: min(38vw, 160px);
-    right: 16px;
-    top: 14px;
+    width: min(45.6vw, 192px);
+    right: 14px;
+    top: 8px;
     transform-origin: center center;
   }
 
