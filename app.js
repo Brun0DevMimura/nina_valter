@@ -437,7 +437,11 @@ async function initRecipeStage() {
     // 1. POP-OUT FARINHA (Seção Farinha)
     if (sectionFarinha && popSecFarinha) {
       const flourCard = sectionFarinha.querySelector('.feature-pop-card') || sectionFarinha;
-      const p = calculateElementProgress(flourCard, 0.88, 0.24, -0.30);
+      // No mobile, a farinha fica na base do card: mede o próprio elemento para começar só quando ela entra na tela
+      const triggerEl = isMobile ? popSecFarinha : flourCard;
+      const p = isMobile
+        ? calculateElementProgress(triggerEl, 0.98, 0.32, -0.30)
+        : calculateElementProgress(triggerEl, 0.88, 0.24, -0.30);
       if (p >= 0) {
         let vis = p < 0.15 ? p / 0.15 : 1.0;
         const frameProgress = clamp01(p);
