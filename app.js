@@ -834,9 +834,49 @@ function observeReveals(root = document) {
   });
 }
 
+function initFloatingMenu() {
+  const wrap = document.getElementById('floating-menu-wrap');
+  const btn = document.getElementById('floating-menu-btn');
+  const panel = document.getElementById('floating-menu-panel');
+  if (!wrap || !btn || !panel) return;
+
+  const close = () => {
+    wrap.classList.remove('is-open');
+    panel.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Abrir menu rápido');
+  };
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const opening = panel.hidden;
+    if (opening) {
+      wrap.classList.add('is-open');
+      panel.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      btn.setAttribute('aria-label', 'Fechar menu rápido');
+    } else {
+      close();
+    }
+  });
+
+  panel.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => close());
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!panel.hidden && !wrap.contains(e.target)) close();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.hidden) close();
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   hydrateShopConfig();
   initPixCopy();
+  initFloatingMenu();
   renderMenu('todos');
   document.querySelectorAll('.filter-pill').forEach((btn) => {
     btn.addEventListener('click', () => {

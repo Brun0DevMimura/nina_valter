@@ -358,40 +358,43 @@
         <ul class="footer-links">
           <li><a href="#cardapio">Cardápio Completo</a></li>
           <li><a href="#pix">Pagar com Pix</a></li>
-          <li><a href="./cartao.html">Cartão Virtual</a></li>
           <li><a href="#" class="js-wa-direct" target="_blank" rel="noopener noreferrer">WhatsApp Direto</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="current-year">2026</span> Padaria Nina &amp; Valter. Todos os direitos reservados.</span>
-      <div class="footer-bottom-right">
-        <span>Da farinha ao forno, feito com carinho.</span>
-        <a href="./cartao.html" class="footer-calc-btn" aria-label="Abrir Cartão Virtual e Mini PDV" title="Cartão Virtual e Mini PDV">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="4" y="2" width="16" height="20" rx="3"/>
-            <line x1="8" y1="6.5" x2="16" y2="6.5"/>
-            <circle cx="8.5" cy="11.5" r="0.8" fill="currentColor" stroke="none"/>
-            <circle cx="12" cy="11.5" r="0.8" fill="currentColor" stroke="none"/>
-            <circle cx="15.5" cy="11.5" r="0.8" fill="currentColor" stroke="none"/>
-            <circle cx="8.5" cy="15" r="0.8" fill="currentColor" stroke="none"/>
-            <circle cx="12" cy="15" r="0.8" fill="currentColor" stroke="none"/>
-            <circle cx="15.5" cy="15" r="0.8" fill="currentColor" stroke="none"/>
-            <circle cx="8.5" cy="18.5" r="0.8" fill="currentColor" stroke="none"/>
-            <line x1="11.5" y1="18.5" x2="16" y2="18.5"/>
-          </svg>
-        </a>
-      </div>
+      <span>Da farinha ao forno, feito com carinho.</span>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp -->
-  <a href="#" class="floating-wa js-wa-direct" id="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.15C10.56 20.15 9.11 19.75 7.84 19L7.54 18.82L4.42 19.64L5.25 16.6L5.05 16.29C4.23 14.98 3.79 13.47 3.79 11.91C3.79 7.37 7.49 3.67 12.04 3.67C14.24 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.05 20.15Z"/>
-    </svg>
-    <span>WhatsApp</span>
-  </a>
+  <!-- Floating Quick Menu (substitui o botão fixo no canto inferior direito) -->
+  <div class="floating-menu-wrap" id="floating-menu-wrap">
+    <nav class="floating-menu-panel" id="floating-menu-panel" aria-label="Menu rápido de navegação" hidden>
+      <span class="floating-menu-kicker">Navegação</span>
+      <a href="#recipe-stage" class="floating-menu-link">Voltar ao Início</a>
+      <a href="#secao-farinha" class="floating-menu-link">A Farinha</a>
+      <a href="#cardapio" class="floating-menu-link">Cardápio</a>
+      <a href="#pix" class="floating-menu-link">Pagar com Pix</a>
+      <a href="#duvidas" class="floating-menu-link">Dúvidas</a>
+      <div class="floating-menu-divider" aria-hidden="true"></div>
+      <a href="./cartao.html" class="floating-menu-link is-accent">Cartão Virtual</a>
+      <a href="./cartao.html#pdv" class="floating-menu-link is-accent">Acessar PDV</a>
+      <a href="#" class="floating-menu-link is-wa js-wa-direct" target="_blank" rel="noopener noreferrer">WhatsApp Direto</a>
+    </nav>
+
+    <button type="button" class="floating-menu-btn" id="floating-menu-btn" aria-expanded="false" aria-controls="floating-menu-panel" aria-label="Abrir menu rápido">
+      <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+  </div>
 
   <!-- Modal Guiado de Encomenda -->
   <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" hidden>

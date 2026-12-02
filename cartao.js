@@ -509,6 +509,17 @@ function initApp() {
   document.querySelectorAll('.modal-backdrop').forEach((bg) => {
     bg.addEventListener('click', (e) => { if (e.target === bg) bg.hidden = true; });
   });
+  // Se veio por cartao.html#pdv, abre o PDV (ou solicita o PIN)
+  if (window.location.hash === '#pdv') {
+    if (sessionStorage.getItem(STORAGE_KEYS.unlocked) === '1') {
+      setView('pdv');
+    } else {
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-error').hidden = true;
+      openModal('pin-modal');
+      setTimeout(() => document.getElementById('pin-input')?.focus(), 80);
+    }
+  }
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
