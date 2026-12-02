@@ -33,7 +33,7 @@
       </a>
 
       <div class="vcard-header-actions">
-        <a href="./index.html" class="btn btn-outline btn-sm">Cardápio</a>
+        <a href="./index.html#cardapio" class="btn btn-outline btn-sm">Cardápio</a>
         <button type="button" class="btn btn-sm vcard-pdv-trigger" id="btn-toggle-pdv" aria-label="Abrir área da padaria (Mini PDV)">
           <span id="pdv-trigger-label">PDV</span>
         </button>
@@ -93,7 +93,7 @@
       </div>
 
       <div class="vcard-quick-links">
-        <a href="./index.html" class="btn btn-primary">Explorar Cardápio Completo</a>
+        <a href="./index.html#cardapio" class="btn btn-primary">Explorar Cardápio Completo</a>
         <button type="button" class="btn btn-outline" id="btn-share-card">Compartilhar Cartão</button>
       </div>
     </section>
@@ -108,9 +108,15 @@
           <h1 class="pdv-title">Mini <em>PDV</em></h1>
         </div>
         <div class="pdv-topbar-actions">
+          <button type="button" class="btn btn-wa btn-sm" id="btn-daily-closing" hidden>Fechamento do Dia</button>
           <button type="button" class="btn btn-outline btn-sm" id="btn-pdv-history">Histórico (<span id="history-count">0</span>)</button>
           <button type="button" class="btn btn-outline btn-sm" id="btn-pdv-settings">Configurações</button>
         </div>
+      </div>
+
+      <div class="pdv-storage-notice" role="note">
+        <span class="pdv-storage-notice-icon" aria-hidden="true">⚠️</span>
+        <p><strong>Aviso:</strong> Os dados são salvos apenas localmente neste navegador e serão perdidos quando ele for fechado. Envie o fechamento do dia pelo WhatsApp para manter seu registro.</p>
       </div>
 
       <!-- 1. Dados do Cliente -->
@@ -249,7 +255,8 @@
       </div>
       <div class="modal-body pdv-modal-body">
         <div id="history-list" class="history-list"></div>
-        <div class="pdv-modal-footer">
+        <div class="pdv-modal-footer pdv-history-footer">
+          <button type="button" class="btn btn-wa btn-sm" id="btn-history-daily-closing" hidden>Enviar Fechamento do Dia</button>
           <button type="button" class="btn btn-outline btn-sm" id="btn-clear-history">Limpar histórico</button>
         </div>
       </div>

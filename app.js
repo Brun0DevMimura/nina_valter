@@ -410,7 +410,7 @@ async function initRecipeStage() {
   const sectionOvoLeite = document.getElementById('cardapio');
   const popSecOvoLeite = document.getElementById('pop-section-ovoleite');
 
-  const sectionPao = document.getElementById('pix');
+  const sectionPao = document.getElementById('duvidas');
   const popSecPao = document.getElementById('pop-section-pao');
 
   // Calcula o progresso no momento em que o elemento atinge a área de leitura

@@ -259,6 +259,53 @@ function renderPdv() {
 
   const histCount = document.getElementById('history-count');
   if (histCount) histCount.textContent = String(salesHistory.length);
+
+  const canCloseDay = salesHistory.length > 1;
+  const dailyBtn = document.getElementById('btn-daily-closing');
+  if (dailyBtn) dailyBtn.hidden = !canCloseDay;
+  const histDailyBtn = document.getElementById('btn-history-daily-closing');
+  if (histDailyBtn) histDailyBtn.hidden = !canCloseDay;
+}
+
+function buildDailyClosingMessage() {
+  const todayStr = new Date().toLocaleDateString('pt-BR');
+  const ordered = [...salesHistory].reverse();
+  const totalSubtotal = ordered.reduce((acc, s) => acc + Number(s.subtotal || s.total || 0), 0);
+  const totalDiscount = ordered.reduce((acc, s) => acc + Number(s.discount || 0), 0);
+  const grandTotal = ordered.reduce((acc, s) => acc + Number(s.total || 0), 0);
+
+  const lines = [
+    `*Fechamento do Dia — ${shopConfig.brandName}* 📊🥖`,
+    `*Data:* ${todayStr}`,
+    `*Quantidade de vendas:* ${ordered.length}`,
+    '',
+    '*Vendas registradas:*',
+  ];
+
+  ordered.forEach((sale, idx) => {
+    const itemsSummary = (sale.items || []).map((it) => `${it.qty}x ${it.name}`).join(', ');
+    lines.push(`${idx + 1}. *${sale.clientName}* (${sale.date}) — *${formatBRL(sale.total)}*`);
+    if (itemsSummary) lines.push(`   _${itemsSummary}_`);
+  });
+
+  lines.push('');
+  if (totalDiscount > 0) {
+    lines.push(`*Subtotal geral:* ${formatBRL(totalSubtotal)}`);
+    lines.push(`*Total de descontos:* - ${formatBRL(totalDiscount)}`);
+  }
+  lines.push(`*Total geral do dia:* *${formatBRL(grandTotal)}*`);
+
+  return lines.join('\n');
+}
+
+function sendDailyClosing() {
+  if (salesHistory.length <= 1) {
+    showToast('Registre mais de uma venda para enviar o fechamento do dia.');
+    return;
+  }
+  const msg = buildDailyClosingMessage();
+  window.open(buildWaUrl(shopConfig.whatsapp, msg), '_blank', 'noopener,noreferrer');
+  showToast('Abrindo WhatsApp com o fechamento do dia...');
 }
 
 function recordSaleInHistory() {
@@ -477,7 +524,10 @@ function initApp() {
     showToast('Dados do PDV zerados com sucesso!');
   });
 
-  // Histórico
+  // Histórico e Fechamento do Dia
+  document.getElementById('btn-daily-closing')?.addEventListener('click', sendDailyClosing);
+  document.getElementById('btn-history-daily-closing')?.addEventListener('click', sendDailyClosing);
+
   document.getElementById('btn-pdv-history')?.addEventListener('click', () => {
     renderHistoryModal();
     openModal('history-modal');

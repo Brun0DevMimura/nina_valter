@@ -846,47 +846,84 @@ button, [role="button"], .filter-pill, .rail-step {
   .progress-rail { right: 10px; gap: 10px; }
   .rail-label, .rail-num { display: none; }
 
-  /* 1. Farinha: encaixada na base do card com espaço reservado */
-  .feature-pop-section { padding-top: 56px; }
+  /* 1. Farinha: ancorada no canto superior direito atrás dos textos */
+  .feature-pop-section { padding-top: 64px; }
   .feature-pop-card {
-    padding: 28px 20px clamp(210px, 54vw, 270px);
+    padding: 32px 22px 30px;
     min-height: auto;
   }
+  .section-pop-farinha .section-pop-anchor {
+    z-index: 1;
+  }
   .feature-pop-copy {
+    position: relative;
+    z-index: 2;
     max-width: 100%;
   }
+  .feature-pop-copy .section-kicker,
+  .feature-pop-copy .section-title,
+  .feature-pop-copy .section-lead {
+    text-shadow: 0 1px 14px rgba(251, 246, 238, 0.95), 0 0 6px rgba(251, 246, 238, 0.85);
+  }
   .pop-media-farinha {
-    width: min(76vw, 310px);
-    left: 0;
-    right: 0;
-    margin-inline: auto;
-    top: auto;
-    bottom: -6px;
-    transform-origin: center bottom;
+    width: min(56vw, 230px);
+    left: auto;
+    right: -12px;
+    margin-inline: 0;
+    top: -28px;
+    bottom: auto;
+    transform-origin: 80% 20%;
+    filter: drop-shadow(0 14px 24px rgba(16, 8, 4, 0.16));
   }
 
-  /* 2. Ovo & Leite: centralizado acima do cabeçalho do cardápio, sem cobrir texto */
+  /* 2. Ovo & Leite: ancorado à esquerda do cabeçalho do cardápio, atrás dos textos, com leve rotação */
   .menu-section {
-    padding-top: clamp(148px, 38vw, 188px);
+    padding-top: 56px;
+  }
+  .section-pop-ovoleite .section-pop-anchor {
+    z-index: 1;
+  }
+  .section-pop-ovoleite .container {
+    position: relative;
+    z-index: 2;
+  }
+  .section-pop-ovoleite .section-header .section-kicker,
+  .section-pop-ovoleite .section-header .section-title,
+  .section-pop-ovoleite .section-header .section-lead {
+    text-shadow: 0 1px 14px rgba(248, 242, 233, 0.96), 0 0 6px rgba(248, 242, 233, 0.88);
   }
   .pop-media-ovoleite {
-    width: min(44vw, 176px);
-    left: 0;
-    right: 0;
-    margin-inline: auto;
-    top: 12px;
+    width: min(44vw, 180px);
+    left: -8px;
+    right: auto;
+    margin-inline: 0;
+    top: 24px;
+    rotate: -10deg;
     transform-origin: center center;
+    filter: drop-shadow(0 16px 26px rgba(16, 8, 4, 0.16));
   }
 
-  /* 3. Pão: ancorado no topo direito do card do Pix, sem invadir a seção anterior */
-  .pix-section {
-    padding-top: clamp(88px, 20vw, 116px);
+  /* 3. Pão: ancorado no topo direito da seção Dúvidas, atrás dos textos */
+  .faq-section.section-pop-pao {
+    padding-top: 64px;
+  }
+  .section-pop-pao .section-pop-anchor {
+    z-index: 1;
+  }
+  .section-pop-pao .container {
+    position: relative;
+    z-index: 2;
+  }
+  .section-pop-pao .section-header .section-kicker,
+  .section-pop-pao .section-header .section-title {
+    text-shadow: 0 1px 14px rgba(248, 242, 233, 0.96), 0 0 6px rgba(248, 242, 233, 0.88);
   }
   .pop-media-pao {
-    width: min(68.4vw, 288px);
+    width: min(44vw, 185px);
     right: 8px;
-    top: -18px;
+    top: 8px;
     transform-origin: center center;
+    filter: drop-shadow(0 18px 28px rgba(16, 8, 4, 0.22));
   }
 
   .menu-grid, .form-row-2, .form-row-address, .delivery-toggle, .payment-options { grid-template-columns: 1fr; }
