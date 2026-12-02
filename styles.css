@@ -771,7 +771,7 @@ button, [role="button"], .filter-pill, .rail-step {
     right: 0;
     margin-inline: auto;
     top: auto;
-    bottom: -16px;
+    bottom: -6px;
     transform-origin: center bottom;
   }
 
@@ -793,9 +793,9 @@ button, [role="button"], .filter-pill, .rail-step {
     padding-top: clamp(88px, 20vw, 116px);
   }
   .pop-media-pao {
-    width: min(45.6vw, 192px);
-    right: 14px;
-    top: 8px;
+    width: min(68.4vw, 288px);
+    right: 8px;
+    top: -18px;
     transform-origin: center center;
   }
 

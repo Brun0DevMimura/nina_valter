@@ -203,7 +203,8 @@ async function initRecipeStage() {
   // Pop-out frame arrays
   const popFarinhaUrls = (isMobile ? popManifest.popFarinhaMobile : popManifest.popFarinhaDesktop) || [];
   const rawPopOvoUrls = (isMobile ? popManifest.popOvoLeiteMobile : popManifest.popOvoLeiteDesktop) || [];
-  const popOvoUrls = rawPopOvoUrls.length > 6 ? rawPopOvoUrls.slice(0, -6) : rawPopOvoUrls;
+  const ovoTrim = isMobile ? 10 : 6;
+  const popOvoUrls = rawPopOvoUrls.length > ovoTrim ? rawPopOvoUrls.slice(0, -ovoTrim) : rawPopOvoUrls;
   const popPaoUrls = (isMobile ? popManifest.popPaoMobile : popManifest.popPaoDesktop) || [];
 
   const popFrames = {
