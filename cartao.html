@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="theme-color" content="#F8F2E9" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Nina & Valter" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
   <title>Cartão Virtual — Padaria Nina &amp; Valter</title>
   <meta name="description" content="Cartão virtual oficial da Padaria Nina & Valter: pague via Pix ou faça sua encomenda pelo WhatsApp." />
 
@@ -33,6 +36,7 @@
       </a>
 
       <div class="vcard-header-actions">
+        <button type="button" class="btn btn-outline btn-sm js-install-app">Instalar App</button>
         <a href="./index.html#cardapio" class="btn btn-outline btn-sm">Cardápio</a>
         <button type="button" class="btn btn-sm vcard-pdv-trigger" id="btn-toggle-pdv" aria-label="Abrir área da padaria (Mini PDV)">
           <span id="pdv-trigger-label">PDV</span>
@@ -210,6 +214,16 @@
 
   <footer class="vcard-footer">
     <p>© <span id="current-year">2026</span> Padaria Nina &amp; Valter · Da farinha ao forno, feito com carinho.</p>
+    <a href="https://www.dotincbr.com.br" class="powered-by-link is-light" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+        <line x1="6" y1="2" x2="6" y2="4" />
+        <line x1="10" y1="2" x2="10" y2="4" />
+        <line x1="14" y1="2" x2="14" y2="4" />
+      </svg>
+      <span>Powered by <strong>DotIncBr</strong></span>
+    </a>
   </footer>
 
   <!-- MODAL CONFIGURAÇÕES (LOCALSTORAGE) -->
@@ -265,7 +279,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" defer></script>
+  <script src="./vendor/qrcode.min.js" defer></script>
   <script src="./cartao.js" defer></script>
+  <script src="./pwa.js" defer></script>
 </body>
 </html>

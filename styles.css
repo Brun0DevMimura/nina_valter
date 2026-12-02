@@ -568,6 +568,29 @@ button, [role="button"], .filter-pill, .rail-step {
 .footer-heading { margin: 0 0 12px; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.14em; color: #F7CFA0; }
 .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
 .footer-bottom { padding-top: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: rgba(255, 248, 240, 0.56); }
+.powered-by-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(247, 207, 160, 0.78);
+  font-size: 0.82rem;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+.powered-by-link strong {
+  color: #F7CFA0;
+  font-weight: 600;
+}
+.powered-by-link.is-light {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.powered-by-link.is-light strong {
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .powered-by-link:hover { color: #FFFDF9; }
+  .powered-by-link.is-light:hover { color: var(--accent); }
+}
 .footer-bottom-right { display: inline-flex; align-items: center; gap: 12px; }
 .footer-calc-btn {
   width: 36px; height: 36px; border-radius: 50%;

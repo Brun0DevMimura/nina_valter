@@ -1,0 +1,40 @@
+{
+  "name": "Padaria Nina & Valter",
+  "short_name": "Nina & Valter",
+  "description": "Cartão Virtual, Cardápio Artesanal e Mini PDV da Padaria Nina & Valter — funciona offline.",
+  "start_url": "./cartao.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F2E9",
+  "theme_color": "#170E0A",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mini PDV",
+      "short_name": "PDV",
+      "url": "./cartao.html#pdv",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Cardápio",
+      "short_name": "Cardápio",
+      "url": "./index.html#cardapio",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
