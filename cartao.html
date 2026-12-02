@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#F8F2E9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Nina & Valter" />
+  <title>Cartão Virtual — Padaria Nina &amp; Valter</title>
+  <meta name="description" content="Cartão virtual oficial da Padaria Nina & Valter: pague via Pix ou faça sua encomenda pelo WhatsApp." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./cartao.css" />
+</head>
+<body class="vcard-body">
+  <header class="vcard-header">
+    <div class="vcard-header-inner">
+      <a href="./index.html" class="brand" aria-label="Voltar ao site Padaria Nina & Valter">
+        <span class="brand-mark vcard-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 23.5C14 23.5 5.5 18 5.5 11.4C5.5 8.5 7.7 6.5 10.3 6.5C12 6.5 13.4 7.4 14 8.7C14.6 7.4 16 6.5 17.7 6.5C20.3 6.5 22.5 8.5 22.5 11.4C22.5 18 14 23.5 14 23.5Z" fill="currentColor" opacity="0.2"/>
+            <path d="M14 23.5C14 23.5 5.5 18 5.5 11.4C5.5 8.5 7.7 6.5 10.3 6.5C12 6.5 13.4 7.4 14 8.7C14.6 7.4 16 6.5 17.7 6.5C20.3 6.5 22.5 8.5 22.5 11.4C22.5 18 14 23.5 14 23.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-kicker">Cartão Virtual</span>
+          <span class="brand-name">Nina <em>&amp;</em> Valter</span>
+        </span>
+      </a>
+
+      <div class="vcard-header-actions">
+        <a href="./index.html" class="btn btn-outline btn-sm">Cardápio</a>
+        <button type="button" class="btn btn-sm vcard-pdv-trigger" id="btn-toggle-pdv" aria-label="Abrir área da padaria (Mini PDV)">
+          <span id="pdv-trigger-label">PDV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="vcard-main">
+    <!-- =========================================================
+         VISÃO 1: CARTÃO VIRTUAL (PÚBLICO / CLIENTE FINAL)
+         ========================================================= -->
+    <section id="view-card" class="vcard-section" aria-label="Cartão virtual com QR Codes">
+      <div class="vcard-hero">
+        <span class="section-kicker">Padaria Artesanal</span>
+        <h1 class="vcard-title">Pães, bolos &amp; doces <em>feitos com carinho.</em></h1>
+        <p class="vcard-subtitle">Aponte a câmera do celular para pagar via Pix ou chamar direto no nosso WhatsApp.</p>
+      </div>
+
+      <div class="qr-grid">
+        <!-- QR CODE PIX -->
+        <article class="qr-card qr-card-pix">
+          <div class="qr-card-head">
+            <span class="pix-badge">Pagamento Instantâneo</span>
+            <h2>Pague com <em>Pix</em></h2>
+          </div>
+
+          <div class="qr-box">
+            <img src="./assets/pix-qrcode.png" alt="QR Code Pix da Padaria Nina & Valter" class="qr-img" width="220" height="220" />
+          </div>
+
+          <div class="qr-key-strip">
+            <div class="qr-key-text">
+              <span>Chave Pix · <strong class="js-pix-holder">Padaria Nina &amp; Valter</strong></span>
+              <code class="js-pix-key">pix@padarianinaevalter.com.br</code>
+            </div>
+            <button type="button" class="btn btn-pix btn-sm js-copy-pix">Copiar</button>
+          </div>
+        </article>
+
+        <!-- QR CODE WHATSAPP -->
+        <article class="qr-card qr-card-wa">
+          <div class="qr-card-head">
+            <span class="wa-badge">Encomendas Rápidas</span>
+            <h2>Chame no <em>WhatsApp</em></h2>
+          </div>
+
+          <div class="qr-box">
+            <canvas id="wa-qr-canvas" class="qr-canvas" width="220" height="220" aria-label="QR Code do WhatsApp da Padaria Nina & Valter"></canvas>
+          </div>
+
+          <p class="qr-caption">Escaneie para iniciar sua encomenda ou toque no botão abaixo.</p>
+
+          <a href="#" class="btn btn-wa qr-full-btn js-wa-direct" target="_blank" rel="noopener noreferrer">
+            Abrir WhatsApp
+          </a>
+        </article>
+      </div>
+
+      <div class="vcard-quick-links">
+        <a href="./index.html" class="btn btn-primary">Explorar Cardápio Completo</a>
+        <button type="button" class="btn btn-outline" id="btn-share-card">Compartilhar Cartão</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISÃO 2: MINI PDV (ÁREA DA PADARIA — SALVO NO LOCALSTORAGE)
+         ========================================================= -->
+    <section id="view-pdv" class="pdv-section" aria-label="Mini PDV da Padaria" hidden>
+      <div class="pdv-topbar">
+        <div>
+          <span class="section-kicker">Área da Padaria</span>
+          <h1 class="pdv-title">Mini <em>PDV</em></h1>
+        </div>
+        <div class="pdv-topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-pdv-history">Histórico (<span id="history-count">0</span>)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-pdv-settings">Configurações</button>
+        </div>
+      </div>
+
+      <!-- 1. Dados do Cliente -->
+      <div class="pdv-card">
+        <h2 class="pdv-card-title"><span class="block-num">1</span> Dados do Cliente</h2>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="pdv-client-name">Nome do cliente *</label>
+            <input type="text" id="pdv-client-name" class="form-control" placeholder="Ex.: Maria Silva" autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label for="pdv-client-phone">WhatsApp do cliente</label>
+            <input type="tel" id="pdv-client-phone" class="form-control" inputmode="tel" placeholder="(11) 99999-9999" autocomplete="tel" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Produtos Vendidos -->
+      <div class="pdv-card">
+        <div class="pdv-card-head-row">
+          <h2 class="pdv-card-title"><span class="block-num">2</span> Produtos Vendidos</h2>
+          <button type="button" class="btn btn-xs btn-outline" id="btn-clear-sale">Limpar venda</button>
+        </div>
+
+        <div id="pdv-catalog" class="pdv-catalog"></div>
+
+        <!-- Item Avulso -->
+        <div class="pdv-custom-box">
+          <span class="pdv-custom-label">+ Adicionar item avulso / personalizado</span>
+          <div class="pdv-custom-row">
+            <input type="text" id="pdv-custom-name" class="form-control" placeholder="Nome do produto" />
+            <input type="number" id="pdv-custom-price" class="form-control" inputmode="decimal" step="0.01" min="0" placeholder="Valor (R$)" />
+            <button type="button" class="btn btn-outline btn-sm" id="btn-add-custom">Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Resumo, Desconto e Envio -->
+      <div class="pdv-card pdv-summary-card">
+        <h2 class="pdv-card-title"><span class="block-num">3</span> Resumo &amp; Envio</h2>
+
+        <div id="pdv-selected-list" class="pdv-selected-list"></div>
+
+        <div class="pdv-discount-row">
+          <div class="form-field">
+            <label for="pdv-discount-value">Desconto <span class="optional">(opcional)</span></label>
+            <input type="number" id="pdv-discount-value" class="form-control" inputmode="decimal" step="0.01" min="0" placeholder="0,00" />
+          </div>
+          <div class="form-field">
+            <label for="pdv-discount-type">Tipo</label>
+            <select id="pdv-discount-type" class="form-control">
+              <option value="brl">R$ (valor fixo)</option>
+              <option value="pct">% (percentual)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pdv-totals">
+          <div class="pdv-total-line">
+            <span>Subtotal</span>
+            <strong id="pdv-subtotal">R$ 0,00</strong>
+          </div>
+          <div class="pdv-total-line is-discount" id="pdv-discount-line" hidden>
+            <span>Desconto</span>
+            <strong id="pdv-discount-display">- R$ 0,00</strong>
+          </div>
+          <div class="pdv-total-line is-grand">
+            <span>Total final</span>
+            <strong id="pdv-total">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <div id="pdv-error" class="form-error" role="alert" hidden></div>
+
+        <div class="pdv-send-actions">
+          <button type="button" class="btn btn-wa btn-lg" id="btn-send-client">
+            Enviar para o Cliente
+          </button>
+          <button type="button" class="btn btn-primary btn-lg" id="btn-send-self">
+            Enviar para Mim (Cópia)
+          </button>
+        </div>
+
+        <div class="pdv-secondary-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-copy-msg-client">Copiar mensagem do cliente</button>
+          <button type="button" class="btn btn-pix btn-sm js-copy-pix">Copiar chave Pix</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="vcard-footer">
+    <p>© <span id="current-year">2026</span> Padaria Nina &amp; Valter · Da farinha ao forno, feito com carinho.</p>
+  </footer>
+
+  <!-- MODAL PIN (PROTEÇÃO SIMPLES DA ÁREA PDV) -->
+  <div class="modal-backdrop" id="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title" hidden>
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Acesso Restrito · Padaria</span>
+          <h2 id="pin-modal-title" class="modal-title">Entrar no Mini PDV</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="pin-modal" aria-label="Fechar">✕</button>
+      </div>
+      <form id="pin-form" class="modal-body pdv-modal-body">
+        <p class="pdv-modal-hint">Digite o PIN de 4 dígitos para abrir o Mini PDV neste celular. <small>(Padrão inicial: <strong>1234</strong> — pode ser alterado em Configurações)</small></p>
+        <div class="form-field">
+          <label for="pin-input">PIN</label>
+          <input type="password" id="pin-input" class="form-control" inputmode="numeric" maxlength="6" placeholder="••••" required />
+        </div>
+        <div id="pin-error" class="form-error" role="alert" hidden></div>
+        <div class="pdv-modal-footer">
+          <button type="submit" class="btn btn-primary btn-lg">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIGURAÇÕES (LOCALSTORAGE) -->
+  <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" hidden>
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Salvo neste celular</span>
+          <h2 id="settings-modal-title" class="modal-title">Configurações</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="settings-modal" aria-label="Fechar">✕</button>
+      </div>
+      <form id="settings-form" class="modal-body pdv-modal-body">
+        <div class="form-field">
+          <label for="cfg-whatsapp">WhatsApp da Padaria (com DDI + DDD)</label>
+          <input type="tel" id="cfg-whatsapp" class="form-control" inputmode="numeric" placeholder="5511999990000" required />
+        </div>
+        <div class="form-field">
+          <label for="cfg-pix-key">Chave Pix</label>
+          <input type="text" id="cfg-pix-key" class="form-control" placeholder="pix@padarianinaevalter.com.br" required />
+        </div>
+        <div class="form-field">
+          <label for="cfg-pix-holder">Nome do titular do Pix</label>
+          <input type="text" id="cfg-pix-holder" class="form-control" placeholder="Padaria Nina & Valter" required />
+        </div>
+        <div class="form-field">
+          <label for="cfg-pin">PIN do Mini PDV</label>
+          <input type="text" id="cfg-pin" class="form-control" inputmode="numeric" maxlength="6" placeholder="1234" required />
+        </div>
+        <div class="pdv-modal-footer">
+          <button type="submit" class="btn btn-primary btn-lg">Salvar no celular</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL HISTÓRICO (LOCALSTORAGE) -->
+  <div class="modal-backdrop" id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Últimas vendas neste celular</span>
+          <h2 id="history-modal-title" class="modal-title">Histórico Rápido</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="history-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body pdv-modal-body">
+        <div id="history-list" class="history-list"></div>
+        <div class="pdv-modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-clear-history">Limpar histórico</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" defer></script>
+  <script src="./cartao.js" defer></script>
+</body>
+</html>

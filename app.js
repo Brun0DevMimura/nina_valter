@@ -345,11 +345,11 @@ async function initRecipeStage() {
 
   function updateChapter(p) {
     let next = 0;
-    if (p >= 0.86) next = 5;
-    else if (p >= 0.70) next = 4;
-    else if (p >= 0.54) next = 3;
+    if (p >= 0.84) next = 5;
+    else if (p >= 0.65) next = 4;
+    else if (p >= 0.48) next = 3;
     else if (p >= 0.36) next = 2;
-    else if (p >= 0.16) next = 1;
+    else if (p >= 0.18) next = 1;
     else next = 0;
 
     if (next !== activeChapter) {
@@ -539,8 +539,8 @@ async function initRecipeStage() {
     }
   }
 
-  // Clickable 6-step recipe rail
-  const chapterTargets = [0.0, 0.24, 0.45, 0.61, 0.77, 0.96];
+  // Clickable 6-step recipe rail (sincronizado com os 192 frames após remoção de 0070–0100)
+  const chapterTargets = [0.0, 0.25, 0.41, 0.55, 0.73, 0.94];
   railSteps.forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.getAttribute('data-target-chapter') || 0);
