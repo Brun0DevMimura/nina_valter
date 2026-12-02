@@ -206,30 +206,6 @@
     <p>© <span id="current-year">2026</span> Padaria Nina &amp; Valter · Da farinha ao forno, feito com carinho.</p>
   </footer>
 
-  <!-- MODAL PIN (PROTEÇÃO SIMPLES DA ÁREA PDV) -->
-  <div class="modal-backdrop" id="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title" hidden>
-    <div class="modal-dialog modal-dialog-sm">
-      <div class="modal-header">
-        <div>
-          <span class="modal-kicker">Acesso Restrito · Padaria</span>
-          <h2 id="pin-modal-title" class="modal-title">Entrar no Mini PDV</h2>
-        </div>
-        <button type="button" class="modal-close" data-close-modal="pin-modal" aria-label="Fechar">✕</button>
-      </div>
-      <form id="pin-form" class="modal-body pdv-modal-body">
-        <p class="pdv-modal-hint">Digite o PIN de 4 dígitos para abrir o Mini PDV neste celular. <small>(Padrão inicial: <strong>1234</strong> — pode ser alterado em Configurações)</small></p>
-        <div class="form-field">
-          <label for="pin-input">PIN</label>
-          <input type="password" id="pin-input" class="form-control" inputmode="numeric" maxlength="6" placeholder="••••" required />
-        </div>
-        <div id="pin-error" class="form-error" role="alert" hidden></div>
-        <div class="pdv-modal-footer">
-          <button type="submit" class="btn btn-primary btn-lg">Entrar</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- MODAL CONFIGURAÇÕES (LOCALSTORAGE) -->
   <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" hidden>
     <div class="modal-dialog modal-dialog-sm">
@@ -253,12 +229,9 @@
           <label for="cfg-pix-holder">Nome do titular do Pix</label>
           <input type="text" id="cfg-pix-holder" class="form-control" placeholder="Padaria Nina & Valter" required />
         </div>
-        <div class="form-field">
-          <label for="cfg-pin">PIN do Mini PDV</label>
-          <input type="text" id="cfg-pin" class="form-control" inputmode="numeric" maxlength="6" placeholder="1234" required />
-        </div>
-        <div class="pdv-modal-footer">
+        <div class="pdv-modal-footer" style="flex-direction: column; gap: 10px;">
           <button type="submit" class="btn btn-primary btn-lg">Salvar no celular</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-reset-storage" style="width: 100%;">Zerar dados salvos (Local Storage)</button>
         </div>
       </form>
     </div>

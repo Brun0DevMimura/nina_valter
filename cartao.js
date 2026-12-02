@@ -7,7 +7,6 @@ const STORAGE_KEYS = {
   config: 'nv_vcard_config_v1',
   draft: 'nv_pdv_draft_v1',
   history: 'nv_pdv_history_v1',
-  unlocked: 'nv_pdv_unlocked_session',
 };
 
 const DEFAULT_CONFIG = {
@@ -15,7 +14,6 @@ const DEFAULT_CONFIG = {
   whatsapp: '5511999990000',
   pixKey: 'pix@padarianinaevalter.com.br',
   pixHolder: 'Padaria Nina & Valter',
-  pin: '1234',
 };
 
 const DEFAULT_CATALOG = [
@@ -371,35 +369,9 @@ function initApp() {
     showToast('Link do Cartão Virtual copiado!');
   });
 
-  // Alternar Cartão / PDV
+  // Alternar Cartão / PDV direto (sem PIN)
   document.getElementById('btn-toggle-pdv')?.addEventListener('click', () => {
-    if (activeView === 'pdv') {
-      setView('card');
-      return;
-    }
-    if (sessionStorage.getItem(STORAGE_KEYS.unlocked) === '1') {
-      setView('pdv');
-    } else {
-      document.getElementById('pin-input').value = '';
-      document.getElementById('pin-error').hidden = true;
-      openModal('pin-modal');
-      setTimeout(() => document.getElementById('pin-input')?.focus(), 60);
-    }
-  });
-
-  // Validar PIN
-  document.getElementById('pin-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const entered = document.getElementById('pin-input').value.trim();
-    const err = document.getElementById('pin-error');
-    if (entered === String(shopConfig.pin || '1234')) {
-      sessionStorage.setItem(STORAGE_KEYS.unlocked, '1');
-      closeModal('pin-modal');
-      setView('pdv');
-    } else {
-      err.textContent = 'PIN incorreto.';
-      err.hidden = false;
-    }
+    setView(activeView === 'pdv' ? 'card' : 'pdv');
   });
 
   // Adicionar item avulso
@@ -472,7 +444,6 @@ function initApp() {
     document.getElementById('cfg-whatsapp').value = shopConfig.whatsapp;
     document.getElementById('cfg-pix-key').value = shopConfig.pixKey;
     document.getElementById('cfg-pix-holder').value = shopConfig.pixHolder;
-    document.getElementById('cfg-pin').value = shopConfig.pin;
     openModal('settings-modal');
   });
 
@@ -481,11 +452,29 @@ function initApp() {
     shopConfig.whatsapp = normalizePhoneBR(document.getElementById('cfg-whatsapp').value) || DEFAULT_CONFIG.whatsapp;
     shopConfig.pixKey = document.getElementById('cfg-pix-key').value.trim() || DEFAULT_CONFIG.pixKey;
     shopConfig.pixHolder = document.getElementById('cfg-pix-holder').value.trim() || DEFAULT_CONFIG.pixHolder;
-    shopConfig.pin = document.getElementById('cfg-pin').value.trim() || '1234';
     saveConfig();
     hydrateCardView();
     closeModal('settings-modal');
     showToast('Configurações salvas neste celular!');
+  });
+
+  // Zerar Local Storage completo do PDV
+  document.getElementById('btn-reset-storage')?.addEventListener('click', () => {
+    if (!window.confirm('Deseja zerar todas as configurações, rascunho e histórico salvos neste navegador?')) return;
+    Object.values(STORAGE_KEYS).forEach((k) => {
+      try { localStorage.removeItem(k); } catch { /* ignore */ }
+    });
+    shopConfig = structuredClone(DEFAULT_CONFIG);
+    saleState = { clientName: '', clientPhone: '', items: [], discountValue: '', discountType: 'brl' };
+    salesHistory = [];
+    if (nameIn) nameIn.value = '';
+    if (phoneIn) phoneIn.value = '';
+    if (discValIn) discValIn.value = '';
+    if (discTypeIn) discTypeIn.value = 'brl';
+    hydrateCardView();
+    renderPdv();
+    closeModal('settings-modal');
+    showToast('Dados do PDV zerados com sucesso!');
   });
 
   // Histórico
@@ -509,16 +498,9 @@ function initApp() {
   document.querySelectorAll('.modal-backdrop').forEach((bg) => {
     bg.addEventListener('click', (e) => { if (e.target === bg) bg.hidden = true; });
   });
-  // Se veio por cartao.html#pdv, abre o PDV (ou solicita o PIN)
+  // Se veio por cartao.html#pdv, abre o PDV direto
   if (window.location.hash === '#pdv') {
-    if (sessionStorage.getItem(STORAGE_KEYS.unlocked) === '1') {
-      setView('pdv');
-    } else {
-      document.getElementById('pin-input').value = '';
-      document.getElementById('pin-error').hidden = true;
-      openModal('pin-modal');
-      setTimeout(() => document.getElementById('pin-input')?.focus(), 80);
-    }
+    setView('pdv');
   }
 }
 
