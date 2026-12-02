@@ -567,7 +567,20 @@ button, [role="button"], .filter-pill, .rail-step {
 .footer-tagline, .footer-text { margin: 0 0 8px; font-size: 0.92rem; color: rgba(255, 248, 240, 0.72); }
 .footer-heading { margin: 0 0 12px; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.14em; color: #F7CFA0; }
 .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
-.footer-bottom { padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: rgba(255, 248, 240, 0.56); }
+.footer-bottom { padding-top: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: rgba(255, 248, 240, 0.56); }
+.footer-bottom-right { display: inline-flex; align-items: center; gap: 12px; }
+.footer-calc-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  background: rgba(255, 248, 240, 0.08);
+  border: 1px solid rgba(247, 207, 160, 0.24);
+  color: #F7CFA0;
+  transition: transform 0.14s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease;
+}
+.footer-calc-btn:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) {
+  .footer-calc-btn:hover { background: rgba(247, 207, 160, 0.18); border-color: #F7CFA0; transform: translateY(-2px); }
+}
 
 .floating-wa {
   position: fixed;
